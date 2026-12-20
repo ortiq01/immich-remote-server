@@ -62,6 +62,12 @@ DB_DATABASE_NAME=immich
 
 ### Immich Version Management
 
+> **Since 2026-12-20 this deployment does not use `IMMICH_VERSION`.** Both Immich images are fixed
+> by tag and digest in `docker-compose.yml` (currently v3.4.2), because the `release` tag moved to
+> v4.0.0 and a weekly update job would have upgraded across a major version unattended. To upgrade,
+> change tag and digest of both images in the compose file. The text below describes the upstream
+> default and is kept for reference.
+
 **IMMICH_VERSION**
 ```bash
 IMMICH_VERSION=release
