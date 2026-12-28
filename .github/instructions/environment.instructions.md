@@ -67,6 +67,12 @@ DB_DATABASE_NAME=immich
 > v4.0.0 and a weekly update job would have upgraded across a major version unattended. To upgrade,
 > change tag and digest of both images in the compose file. The text below describes the upstream
 > default and is kept for reference.
+>
+> **v4 status (checked 2026-12-28):** the database image is on VectorChord 0.4.3 (v4 needs at least
+> 0.4; Postgres stays on 14). The server stays on v3.4.2 for now: v4.0.1 fails to scan external
+> libraries when the database uses a language collation such as `en_US.utf8`
+> (immich-app/immich#34372), and this database does. 1,849 paths of the external library sort
+> differently than v4 expects. Re-check that issue before moving the server to v4.
 
 **IMMICH_VERSION**
 ```bash
